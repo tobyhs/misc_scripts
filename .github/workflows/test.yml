@@ -6,12 +6,13 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - run: sudo apt-get update && sudo apt-get install bats
       # Needed for set-bundle-path
-      - run: sudo gem install bundler --version 2.4.10
-      - uses: actions/checkout@v4
+      - run: sudo apt-get install ruby-bundler
+      - uses: actions/checkout@v7
         with:
+          # Needed for gh-permalink
           fetch-depth: 0
       - run: bats -r test
