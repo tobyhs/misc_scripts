@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Script triggered by the faillock-shutdown.path systemd unit (which monitors
+# file changes in PAM faillock's tally directory) that will shut down the
+# computer after a delay unless the tally files are cleared before the delay.
+
+set -euo pipefail
+
+sleep 1m
+
+for tally_file in /run/faillock/*; do
+  if [ -s "$tally_file" ]; then
+    poweroff
+    break
+  fi
+done

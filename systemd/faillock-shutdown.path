@@ -1,0 +1,5 @@
+[Path]
+PathModified=/run/faillock
+
+[Install]
+WantedBy=paths.target
